@@ -22,6 +22,9 @@ CREATE TABLE transactions (
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_transactions_amount   CHECK (amount > 0),
     CONSTRAINT chk_transactions_accounts CHECK (from_account_id <> to_account_id),
+    -- Sert l'historique : ORDER BY created_at DESC, id DESC LIMIT n, sans tri.
+    -- InnoDB ajoute la clé primaire à tout index secondaire : inutile d'y mettre id.
+    INDEX idx_transactions_created_at (created_at),
     -- InnoDB crée lui-même un index sur chaque colonne de clé étrangère.
     CONSTRAINT fk_transactions_from FOREIGN KEY (from_account_id) REFERENCES accounts (id),
     CONSTRAINT fk_transactions_to   FOREIGN KEY (to_account_id)   REFERENCES accounts (id)
